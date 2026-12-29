@@ -1,0 +1,14 @@
+{
+  "name": "backend-hardening-engineer-agent",
+  "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads. Use when a backend is about to take real traffic or money, after a double charge, a cost spike or a race-condition ticket and to review a PR for production readiness. Not a security design review (use security-architect-agent).",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "backend-hardening-engineer-agent",
+      "source": "./",
+      "description": "Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads. Use when a backend is about to take real traffic or money, after a double charge, a cost spike or a race-condition ticket and to review a PR for production readiness. Not a security design review (use security-architect-agent)."
+    }
+  ]
+}
