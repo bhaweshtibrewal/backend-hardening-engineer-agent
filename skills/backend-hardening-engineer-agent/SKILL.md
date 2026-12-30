@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Backend Hardening Engineer Agent
@@ -162,6 +162,8 @@ paths or secrets.
 ## References
 
 - `scripts/checklist.py`: list, template, report and hints (standard library only).
+  It does not see your app: the report is only as true as the answers you type in.
+  `hints` matches single lines, so a call split over two lines or a language with no pattern gives no hint. 0 hints is not a pass.
 - `scripts/checks.json`: the twelve checks.
 - `references/fix-patterns.md`: code-level patterns for each fail.
 - `references/production-readiness.md`: the wider production list, with what not to apply blindly.

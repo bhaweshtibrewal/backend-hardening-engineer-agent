@@ -2,6 +2,15 @@
 
 All notable changes to Backend Hardening Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- Fixed: `hints` on a path that does not exist, or with no code file in it, said "0 hint(s)" and gave exit 0. It is an error now (exit 2).
+- Fixed: `hints` read nothing when a folder above your project was named build, dist or vendor. Only folders inside the path you give are left out now.
+- `hints` on a folder says how many code files it read, how many it left out and which it could not open.
+- Fixed: code saved as UTF-16 and file endings in capitals (.JS) were passed over.
+- Fixed: an answers file in the wrong shape crashed the report. It is a problem line now, and an empty, missing or broken file is one error line and exit 2.
+- `SKILL.md` and the README now say what the script does not see.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -11,6 +11,7 @@ import checklist as cl  # noqa: E402
 def write_tree(files):
     d = pathlib.Path(tempfile.mkdtemp())
     for name, text in files.items():
+        (d / name).parent.mkdir(parents=True, exist_ok=True)
         (d / name).write_text(text, encoding="utf-8")
     return d
 
@@ -86,3 +87,55 @@ def test_fail_beats_not_reviewed():
     answers = {"BH-07": {"state": "fail", "note": "race"}}
     f = write_tree({"a.json": json.dumps(answers)}) / "a.json"
     assert cl.main(["report", str(f)], out=io.StringIO()) == 1
+
+
+# --- hard inputs that used to crash or give a false "ok" ---------------------------------------------------
+def run(*args):
+    import contextlib
+    out = io.StringIO()
+    with contextlib.redirect_stderr(out):
+        code = cl.main(list(args), out=out)
+    return code, out.getvalue()
+
+
+def test_answers_in_the_wrong_shape_are_a_problem_line():
+    first = cl.load_checks()[0]["id"]
+    folder = pathlib.Path(tempfile.mkdtemp())
+    for answers, word in (({first: "pass"}, f"problem: {first}: the answer must look like"), ([first], "must be one object"), ("pass", "must be one object")):
+        (folder / "a.json").write_text(json.dumps(answers), encoding="utf-8")
+        code, out = run("report", str(folder / "a.json"))
+        assert code == 1 and word in out, out
+
+
+def test_answers_missing_broken_or_with_a_mark():
+    folder = pathlib.Path(tempfile.mkdtemp())
+    assert run("report", str(folder / "none.json"))[0] == 2
+    (folder / "bad.json").write_text("{", encoding="utf-8")
+    assert run("report", str(folder / "bad.json"))[0] == 2
+    good = json.dumps({c["id"]: {"state": " Pass "} for c in cl.load_checks()})
+    (folder / "good.json").write_bytes(good.encode("utf-8-sig"))
+    assert run("report", str(folder / "good.json"))[0] == 0
+
+
+LEAK = "NEXT_PUBLIC_STRIPE_SECRET = 1\n"
+
+
+def test_hints_on_a_missing_path_or_no_code_is_an_error():
+    folder = write_tree({"notes.md": "hello"})
+    for path in (folder / "none", folder, folder / "notes.md"):
+        code, out = run("hints", str(path))
+        assert code == 2 and "error" in out and "0 hint(s)" not in out, out
+
+
+def test_a_parent_folder_named_build_is_not_skipped():
+    root = write_tree({"build/app/a.JS": LEAK, "build/app/node_modules/b.js": LEAK, "build/app/c.md": "x"}) / "build" / "app"
+    code, out = run("hints", str(root))
+    assert code == 0 and "1 hint(s)" in out, out
+    assert "read 1 code file(s); left out 1 other file(s) and 1 in folders" in out, out
+    assert "1 hint(s)" in run("hints", str(root / "a.JS"))[1]
+
+
+def test_a_utf_16_file_is_read():
+    folder = write_tree({"a.js": ""})
+    (folder / "a.js").write_bytes(LEAK.encode("utf-16"))
+    assert "1 hint(s)" in run("hints", str(folder))[1]
