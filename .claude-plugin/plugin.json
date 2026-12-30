@@ -1,7 +1,7 @@
 {
   "name": "backend-hardening-engineer-agent",
   "description": "Use when a backend is about to take real traffic or its first paying customer. Also for a double charge, a cost spike or a support ticket that smells like a race, reviewing a pull request for production readiness and checking that a payment or credits flow is safe against retries. Walks twelve checks such as cache expiry, server-only keys, per-user rate limits, spend caps, who owns each object, safe writes, retry keys and safe uploads. Every answer is pass, fail, n/a with a reason or unknown. An unknown is never counted as a pass. Greps the code for leads and ends with the blocking fails. Not for authorisation design, sessions or a threat model (use security-engineer-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
