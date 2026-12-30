@@ -1,6 +1,6 @@
 {
   "description": "Backend Hardening Engineer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/backend-hardening-engineer-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/",
   "topics": [
     "backend",
     "hardening",
