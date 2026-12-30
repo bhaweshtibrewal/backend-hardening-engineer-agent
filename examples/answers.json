@@ -1,0 +1,50 @@
+{
+ "BH-01": {
+  "state": "n/a",
+  "note": "no measured hot read yet"
+ },
+ "BH-02": {
+  "state": "fail",
+  "note": "price read from a cache with no expiry"
+ },
+ "BH-03": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-04": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-05": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-06": {
+  "state": "fail",
+  "note": "orders are fetched by id with no owner check"
+ },
+ "BH-07": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-08": {
+  "state": "fail",
+  "note": "a retried checkout charged the card twice"
+ },
+ "BH-09": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-10": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-11": {
+  "state": "pass",
+  "note": ""
+ },
+ "BH-12": {
+  "state": "pass",
+  "note": ""
+ }
+}

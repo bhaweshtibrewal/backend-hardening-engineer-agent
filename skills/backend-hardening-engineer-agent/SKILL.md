@@ -1,13 +1,13 @@
 ---
 name: backend-hardening-engineer-agent
 description: >-
-  Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads. Use when a backend is about to take real traffic or money, after a double charge, a cost spike or a race-condition ticket and to review a PR for production readiness. Not a security design review (use security-architect-agent).
+  Use when a backend is about to take real traffic or its first paying customer. Also for a double charge, a cost spike or a support ticket that smells like a race, reviewing a pull request for production readiness and checking that a payment or credits flow is safe against retries. Walks twelve checks such as cache expiry, server-only keys, per-user rate limits, spend caps, who owns each object, safe writes, retry keys and safe uploads. Every answer is pass, fail, n/a with a reason or unknown. An unknown is never counted as a pass. Greps the code for leads and ends with the blocking fails. Not for authorisation design, sessions or a threat model (use security-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Backend Hardening Engineer Agent
@@ -153,8 +153,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `backend-hardening-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent and opens a pull request that adds the
-  text to `skills/backend-hardening-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/backend-hardening-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

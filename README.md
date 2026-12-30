@@ -1,25 +1,94 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Backend Hardening Engineer Agent: Twelve production hardening checks for any backend. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Backend Hardening Engineer Agent: Twelve production hardening checks for any backend. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Backend Hardening Engineer Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/backend-hardening-engineer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/backend-hardening-engineer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/backend-hardening-engineer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/backend-hardening-engineer-agent/SKILL.md)
+<h3>Know your backend will survive real traffic and real money before launch day.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of checklist.py: three failed checks are listed first and the last line names the ones that block the launch." width="100%"></picture></p>
 
 </div>
 
 Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.
 
 It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+## What it does
+
+<h3>Leads from your own code</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Leads from your own code: a captured run" width="470">
+
+It searches for a cache with no expiry, a lookup by id alone and a charge with no retry key. You verify each one by hand.
+
+<br clear="all">
+
+<h3>Unknown is never a pass</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Unknown is never a pass: quoted from the worked example" width="470">
+
+A Critical or High check you did not answer leaves the review marked as not done.
+
+<br clear="all">
+
+<h3>A double charge, proved</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A double charge, proved: quoted from the worked example" width="470">
+
+Each fail comes with the test that shows it, such as the same charge sent twice.
+
+<br clear="all">
+
+**What it won't do:** authorisation design, sessions or a threat model (use the [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+1. Runs grep-level hints to find likely problem spots fast.
+2. Walks twelve hardening checks: cache expiry, money from the source of truth, server-only keys, per-user limits,
+   spend caps, ownership, atomic writes, idempotency, uploads, parsers, production basics and optimistic UI.
+3. Proves the risky ones with copy-paste kits: two sessions, concurrent requests, a repeated idempotency key,
+   renamed and oversize uploads.
+4. Writes `answers.json` and a report. Any Critical or High fail blocks the launch (exit 1). An unfilled template or a
+   Critical or High check still unknown reports NOT REVIEWED (exit 3), never a pass.
+5. Adds webhook retries, graceful shutdown, readiness checks and pool limits to the wider production list.
+6. Checks how untrusted input is read: linear-time readers, one parse for check and app, pools that never skip a
+   check, repeated headers, canonical paths, body limits and log strings that stay valid.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent
+cd backend-hardening-engineer-agent/examples
+python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py hints shop.js
+python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py report answers.json
+```
+
+</details>
+
+## Quick install
+
+```bash
+npx skills add bhaweshtibrewal/backend-hardening-engineer-agent
+```
+
+Every install route is under [Install](#install).
 
 ## Use it over MCP
 
@@ -36,18 +105,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-1. Runs grep-level hints to find likely problem spots fast.
-2. Walks twelve hardening checks: cache expiry, money from the source of truth, server-only keys, per-user limits,
-   spend caps, ownership, atomic writes, idempotency, uploads, parsers, production basics and optimistic UI.
-3. Proves the risky ones with copy-paste kits: two sessions, concurrent requests, a repeated idempotency key,
-   renamed and oversize uploads.
-4. Writes `answers.json` and a report. Any Critical or High fail blocks the launch (exit 1). An unfilled template or a
-   Critical or High check still unknown reports NOT REVIEWED (exit 3), never a pass.
-5. Adds webhook retries, graceful shutdown, readiness checks and pool limits to the wider production list.
-6. Checks how untrusted input is read: linear-time readers, one parse for check and app, pools that never skip a
-   check, repeated headers, canonical paths, body limits and log strings that stay valid.
+<details>
+<summary><b>First run</b></summary>
 
 ## First run
 
@@ -56,13 +115,33 @@ On first use in a project the skill sets itself up. It reads `.crew/profile.md` 
 defaults. It looks for your money paths, upload routes and test command, then asks which environment is safe to test against. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
+</details>
+
+<details>
+<summary><b>Example prompts</b></summary>
+
+## Example prompts
+
+```text
+Run the backend hardening checklist on this repo before we launch.
+
+Is our credits flow safe against double clicks and retried requests?
+
+Give me a proof that two concurrent seat claims cannot both succeed, then tell me if it passed.
+```
+
+</details>
+
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+
 ## Use it with
 
 Backend Hardening Engineer Agent is one folder in the open Agent Skills format (`skills/backend-hardening-engineer-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install backend-hardening-engineer-agent@xtarvrse-skills` or copy `skills/backend-hardening-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install backend-hardening-engineer-agent@bhaweshtibrewal` or copy `skills/backend-hardening-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/backend-hardening-engineer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -85,11 +164,16 @@ mkdir -p ~/.agents/skills && cp -R backend-hardening-engineer-agent/skills/backe
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### Is Backend Hardening Engineer Agent a Claude skill?
 
-Yes. Backend Hardening Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Backend Hardening Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Backend Hardening Engineer Agent work with ChatGPT and Gemini?
 
@@ -103,13 +187,18 @@ Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/bac
 
 Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install backend-hardening-engineer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install backend-hardening-engineer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -141,15 +230,10 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
-## Example prompts
+</details>
 
-```text
-Run the backend hardening checklist on this repo before we launch.
-
-Is our credits flow safe against double clicks and retried requests?
-
-Give me a proof that two concurrent seat claims cannot both succeed, then tell me if it passed.
-```
+<details>
+<summary><b>Repo layout and checks</b></summary>
 
 ## Repo layout
 
@@ -180,6 +264,8 @@ pip install skills-ref && agentskills validate skills/backend-hardening-engineer
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
 
+</details>
+
 ## About the maker
 
 Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
@@ -198,4 +284,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`.
 
 Backend Hardening Engineer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
