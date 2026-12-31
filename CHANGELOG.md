@@ -2,6 +2,12 @@
 
 All notable changes to Backend Hardening Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Backend Hardening Engineer: get your backend ready for paying customers". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 Run `prove.py twice` again where it said PASS without `--count-url`. Two of those PASS lines could be wrong.
