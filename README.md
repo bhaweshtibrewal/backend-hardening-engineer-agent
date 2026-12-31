@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Backend Hardening Engineer Agent: Twelve production hardening checks for any backend. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Backend Hardening Engineer Agent: Find out whether one click can charge twice before a customer does. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Backend Hardening Engineer Agent: AI agent skill
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of checklist.py: three failed checks are listed first and the last line names the ones that block the launch." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the invented worked example: one order sent three times with one key makes two charges, then after the repair one." width="100%"></picture></p>
 
 </div>
 
@@ -42,31 +42,39 @@ of curl calls. Run it inside `skills/backend-hardening-engineer-agent/`.
 
 ## What it does
 
+<h3>More bookings than seats</h3>
+
+<img align="right" src="assets/row-1.svg" alt="More bookings than seats: quoted from the worked example" width="470">
+
+It sends many claims at the same moment and counts how many got in.
+
+<br clear="all">
+
 <h3>Leads from your own code</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Leads from your own code: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="Leads from your own code: a captured run" width="470">
 
 It searches for a cache with no expiry, a lookup by id alone and a charge with no retry key. You verify each one by hand.
 
 <br clear="all">
 
+<h3>Twelve checks before launch</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Twelve checks before launch: a captured run" width="470">
+
+The last line names the ones that stop the launch.
+
+<br clear="all">
+
 <h3>Unknown is never a pass</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Unknown is never a pass: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Unknown is never a pass: quoted from the worked example" width="470">
 
 A Critical or High check you did not answer leaves the review marked as not done.
 
 <br clear="all">
 
-<h3>A double charge, proved</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A double charge, proved: quoted from the worked example" width="470">
-
-Each fail comes with the test that shows it, such as the same charge sent twice.
-
-<br clear="all">
-
-**What it won't do:** authorisation design, sessions or a threat model (use the [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent)).
+**What it won't do:** who may see what or a threat model (use the [Security Architect Agent](https://github.com/bhaweshtibrewal/security-architect-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -91,16 +99,10 @@ wrapped. To repeat them:
 git clone https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent
 cd backend-hardening-engineer-agent/examples
 python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py hints shop.js
-python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py report answers.json
+python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py report answers.json | tail -2
 ```
 
 </details>
-
-## What the script does not see
-
-`prove.py` sees the doors you name, one at a time. It does not see charges at the payment service, jobs that write later or a race
-that needs two different doors. NOT SEEN is no proof. `checklist.py report` is only as true as the answers typed in. `hints` reads
-single lines, so 0 hints is not a pass.
 
 ## Quick install
 
@@ -287,6 +289,17 @@ pip install skills-ref && agentskills validate skills/backend-hardening-engineer
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the script does not see
+
+`prove.py` sees the doors you name, one at a time. It does not see charges at the payment service, jobs that write later or a race
+that needs two different doors. NOT SEEN is no proof. `checklist.py report` is only as true as the answers typed in. `hints` reads
+single lines, so 0 hints is not a pass.
 
 </details>
 
