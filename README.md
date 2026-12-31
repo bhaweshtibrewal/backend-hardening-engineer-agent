@@ -19,9 +19,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.
-
-It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Backend Hardening Engineer Agent** is a free, open-source AI agent skill. It finds what breaks a small backend when people click twice, retry on a bad line or arrive at the same moment. It shows it with real requests against your own staging copy, then repairs it. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 **A customer taps "Pay" on a bad line and the phone tries again. Is it one charge or two?** Reading the code gives an opinion.
 This sends the order three times and counts:
@@ -145,6 +143,8 @@ variable names.
 ## Example prompts
 
 ```text
+Can one tap on "Pay" charge a customer twice? Test it on my staging copy and repair it.
+
 Run the backend hardening checklist on this repo before we launch.
 
 Is our credits flow safe against double clicks and retried requests?
