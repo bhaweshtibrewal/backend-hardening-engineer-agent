@@ -2,6 +2,12 @@
 
 All notable changes to Backend Hardening Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/prove.py` sends real requests to your own app and counts. `twice` sends one order twice at the same moment and once later, `race` sends many claims at once, `limit` looks for a 429. It uses the network for the one address you name, writes real records there and refuses an address that is not on your machine until you name it as yours. `demo` runs on an invented shop. Tests included.
+- New: `references/proof-kits.md` has a table from the question to the command to the repair.
+- Changed: `SKILL.md` is shorter and starts with the one door where money moves. The set-up asks 3 questions.
+
 ## v0.4.1
 
 - Fixed: `hints` on a path that does not exist, or with no code file in it, said "0 hint(s)" and gave exit 0. It is an error now (exit 2).

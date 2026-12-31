@@ -1,7 +1,7 @@
 {
   "name": "backend-hardening-engineer-agent",
-  "description": "Use when a backend is about to take real traffic or its first paying customer. Also for a double charge, a cost spike or a support ticket that smells like a race, reviewing a pull request for production readiness and checking that a payment or credits flow is safe against retries. Walks twelve checks such as cache expiry, server-only keys, per-user rate limits, spend caps, who owns each object, safe writes, retry keys and safe uploads. Every answer is pass, fail, n/a with a reason or unknown. An unknown is never counted as a pass. Greps the code for leads and ends with the blocking fails. Not for authorisation design, sessions or a threat model (use security-engineer-agent).",
-  "version": "0.4.1",
+  "description": "Use before a launch, a first paying customer or a payment flow: \"can a customer be charged twice\", \"what if someone double clicks\", \"two people bought the last one\", \"can one user run up my AI bill\", race conditions, idempotency keys, rate limits, credits and vouchers used more than once. Also for a pull request that needs a production readiness review. A script sends one order twice at the same moment, or ten claims for the last seat, to your own staging copy, counts the records and says PASS or FAIL. Then twelve hardening checks: cache expiry, server-only keys, spend caps, ownership, atomic writes, safe uploads, timeouts and parsers, plus untrusted input. Not for who may see what or a threat model (use security-architect-agent).",
+  "version": "0.5.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

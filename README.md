@@ -7,11 +7,11 @@
 
 # Backend Hardening Engineer Agent: AI agent skill
 
-<h3>Know your backend will survive real traffic and real money before launch day.</h3>
+<h3>Find out whether one click can charge twice before a customer does.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 Walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads.
 
 It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**A customer taps "Pay" on a bad line and the phone tries again. Is it one charge or two?** Reading the code gives an opinion.
+This sends the order three times and counts:
+
+```text
+$ python3 scripts/prove.py demo
+# Pay, the key is ignored
+FAIL  BH-08  one order sent three times with one key: the count moved by 3, it should move by 1
+# Pay, repaired
+PASS  BH-08  one order sent three times with one key: the count moved by 1, once
+# The last seat, looked up first and saved after
+FAIL  BH-07  10 at the same moment, 1 allowed: 10 got a yes
+# The last seat, repaired
+NOT SEEN  BH-07  10 at the same moment, 1 allowed: 1 got a yes
+```
+
+Shortened. The shop is invented and runs on your machine. **On your own app it uses the network and writes real records:** one
+address you name, staging and test keys only. All requests wait before their last byte and go together, so they arrive closer than a loop
+of curl calls. Run it inside `skills/backend-hardening-engineer-agent/`.
 
 ## What it does
 
@@ -54,16 +73,13 @@ Each fail comes with the test that shows it, such as the same charge sent twice.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-1. Runs grep-level hints to find likely problem spots fast.
-2. Walks twelve hardening checks: cache expiry, money from the source of truth, server-only keys, per-user limits,
-   spend caps, ownership, atomic writes, idempotency, uploads, parsers, production basics and optimistic UI.
-3. Proves the risky ones with copy-paste kits: two sessions, concurrent requests, a repeated idempotency key,
-   renamed and oversize uploads.
-4. Writes `answers.json` and a report. Any Critical or High fail blocks the launch (exit 1). An unfilled template or a
-   Critical or High check still unknown reports NOT REVIEWED (exit 3), never a pass.
-5. Adds webhook retries, graceful shutdown, readiness checks and pool limits to the wider production list.
-6. Checks how untrusted input is read: linear-time readers, one parse for check and app, pools that never skip a
-   check, repeated headers, canonical paths, body limits and log strings that stay valid.
+1. **One order sent twice.** At the same moment and once more later: one record or two.
+2. **Ten claims for the last seat.** How many got in, by the answers or by your own list of records.
+3. **One user in a loop.** Does the door ever say stop.
+4. **The repair for each**, as one statement or one index. Then the same test again.
+5. **Twelve checks before launch**: cache, keys, limits, caps, ownership, races, uploads, parsers and more. Unknown never counts as passed.
+6. **Leads from your code** with file and line.
+7. **Untrusted input**: slow patterns, bodies, headers and paths.
 
 </details>
 
@@ -84,8 +100,9 @@ python3 ../skills/backend-hardening-engineer-agent/scripts/checklist.py report a
 
 ## What the script does not see
 
-`checklist.py`: It does not see your app: the report is only as true as the answers you type in.
-`hints` matches single lines, so a call split over two lines or a language with no pattern gives no hint. 0 hints is not a pass.
+`prove.py` sees the doors you name, one at a time. It does not see charges at the payment service, jobs that write later or a race
+that needs two different doors. NOT SEEN is no proof. `checklist.py report` is only as true as the answers typed in. `hints` reads
+single lines, so 0 hints is not a pass.
 
 ## Quick install
 
@@ -115,9 +132,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/backend-hardening-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It looks for your money paths, upload routes and test command, then asks which environment is safe to test against. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/backend-hardening-engineer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: where a copy runs that may be written to, which doors move money or stock and the name of the variable with a test sign-in. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
 </details>
@@ -243,11 +260,13 @@ Installer commands change between versions. If one fails, check it against your 
 ## Repo layout
 
 ```text
-skills/backend-hardening-engineer-agent/SKILL.md          the workflow (Agent Skills format)
+skills/backend-hardening-engineer-agent/SKILL.md
+    the workflow (Agent Skills format)
+skills/backend-hardening-engineer-agent/references/
+    tables, templates and the worked example
+skills/backend-hardening-engineer-agent/scripts/
+    the scripts the skill runs
 AGENTS.md                         the same workflow for other agents
-skills/backend-hardening-engineer-agent/scripts/checklist.py   list, template, report, hints
-skills/backend-hardening-engineer-agent/scripts/checks.json    the twelve checks
-skills/backend-hardening-engineer-agent/references/            fix patterns, production readiness, claims and evidence
 tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
