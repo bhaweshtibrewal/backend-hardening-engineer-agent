@@ -106,3 +106,33 @@ def test_the_sign_in_is_sent_and_never_printed():
             assert rc == 0 and seen[0]["Authorization"] == "Bearer hush-hush" and "hush" not in out
     finally:
         del os.environ["PROVE_TEST_SIGN_IN"]
+
+
+def test_the_id_of_the_customer_is_not_the_id_of_the_payment():
+    for answer in (lambda n: {"payment_id": f"pay_{n}", "customer": {"id": "cus_1"}}, lambda n: {"customer_id": "cus_1", "payment": {"id": n}}):
+        with app(lambda n: (201, answer(n))) as (url, _):
+            rc, out = run("twice", url, "--pause", 0)
+            assert rc == 1 and "3 different records" in out, out
+    for answer in ({"ok": True, "customer": {"id": "cus_1"}}, {"payment": {"id": 1}, "fee": {"id": 2}}, {"product_id": "p1", "ok": True}, {"a_id": 1, "b_id": 2, "data": {"id": 3}}):
+        with app(lambda n: (201, answer)) as (url, _):
+            assert run("twice", url, "--pause", 0)[0] == 3, answer
+    for answer in ({"id": 7, "customer_id": 1}, {"data": {"id": 7}, "meta": {"page": 1}}, {"charge": {"id": 7}, "customer": {"id": 1}}, {"orderId": 7}, {"user_id": 1, "booking_id": 7}):
+        assert pv.record_id(pv.json.dumps(answer)) == "7", answer
+
+
+def test_answers_that_did_not_come_are_no_proof():
+    import time
+    for other in (429, 503, 400):
+        with app(lambda n: (201, {"id": 1}) if n == 1 else (other, {})) as (url, _):
+            rc, out = run("twice", url, "--pause", 0)
+            assert rc == 3 and "only 1 of 3 got in" in out, out
+    with app(lambda n: (201, {"id": 1}) if n == 1 else (409, {})) as (url, _):  # a clear no is a good answer
+        assert run("twice", url, "--pause", 0)[0] == 0
+
+    def slow(n):
+        if n > 1:
+            time.sleep(0.6)
+        return 201, {"id": 1}
+    with app(slow, lambda n: {"count": min(n, 1)}) as (url, _):
+        assert run("twice", url, "--pause", 0, "--timeout", 0.3)[0] == 3
+        assert run("twice", url, "--pause", 0, "--timeout", 0.3, "--count-url", url)[0] in (2, 3)

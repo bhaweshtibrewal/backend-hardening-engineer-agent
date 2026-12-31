@@ -2,6 +2,13 @@
 
 All notable changes to Backend Hardening Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Run `prove.py twice` again where it said PASS without `--count-url`. Two of those PASS lines could be wrong.
+
+- Fixed: when an answer held the payment and the customer, `twice` compared the customer's id. Three separate charges were a PASS. It compares the record's own id now and says CANNOT TELL when it is not clear which one that is.
+- Fixed: `twice` said PASS when only one of the three requests got in and the others ran into a timeout, a 429 or a crash. That is CANNOT TELL now. With `--count-url` a request without an answer is CANNOT TELL too, because its row may still come.
+
 ## v0.5.0
 
 - New: `scripts/prove.py` sends real requests to your own app and counts. `twice` sends one order twice at the same moment and once later, `race` sends many claims at once, `limit` looks for a 429. It uses the network for the one address you name, writes real records there and refuses an address that is not on your machine until you name it as yours. `demo` runs on an invented shop. Tests included.

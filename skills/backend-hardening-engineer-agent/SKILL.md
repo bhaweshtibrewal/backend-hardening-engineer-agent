@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Backend Hardening Engineer Agent

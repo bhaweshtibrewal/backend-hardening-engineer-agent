@@ -118,21 +118,30 @@ def together(u, method, body, headers, timeout):
     return out
 
 
+# An id of one of these says who or what the record belongs to. It is the same for three separate charges.
+NOT_THE_RECORD = re.compile(r"(user|owner|customer|client|member|account|team|org|organi[sz]ation|company|tenant|workspace|project|store|shop|plan|product|price|event|session|request|trace)s?", re.I)
+
+
 def record_id(body):
-    """The id of the record in an answer: 'id' at the top or one level below, or the only field that ends in _id."""
+    """The id of the record in an answer: 'id' at the top, the only field that ends in _id or the id of the only object one level below.
+    What names the customer, the product or the like does not count. None when it is not clear."""
     try:
         d = json.loads(body)
     except ValueError:
         return None
     if not isinstance(d, dict):
         return None
-    for box in [d] + [v for v in d.values() if isinstance(v, dict)]:
-        for k in ("id", "uuid", "_id"):
-            if isinstance(box.get(k), (str, int)) and not isinstance(box.get(k), bool):
-                return str(box[k])
-    own = [str(v) for k, v in d.items() if re.search(r"(_id|Id)$", k) and k.lower() not in ("user_id", "userid", "team_id", "teamid", "account_id", "accountid", "request_id", "requestid")
-           and isinstance(v, (str, int))]
-    return own[0] if len(own) == 1 else None
+
+    def ident(box):
+        return next((str(box[k]) for k in ("id", "uuid", "_id") if isinstance(box.get(k), (str, int)) and not isinstance(box.get(k), bool)), None)
+    if ident(d):
+        return ident(d)
+    own = [str(v) for k, v in d.items() if re.search(r"(_id|Id)$", k) and isinstance(v, (str, int))
+           and not NOT_THE_RECORD.fullmatch(re.sub(r"_?(id|Id)$", "", k))]
+    if own:
+        return own[0] if len(own) == 1 else None
+    below = [ident(v) for k, v in d.items() if isinstance(v, dict) and ident(v) and not NOT_THE_RECORD.fullmatch(k)]
+    return below[0] if len(below) == 1 else None
 
 
 def count(u, headers, timeout):
@@ -192,6 +201,8 @@ def twice(a, u, body, head, counter):
         moved = abs(count(counter, head, a.timeout) - before)
         if moved > a.step:
             return finish("BH-08", "FAIL", f"{what}: the count moved by {moved:g}, it should move by {a.step:g}", answers)
+        if moved <= a.step and any(s == 0 for s, _, _ in answers):
+            return finish("BH-08", "CANNOT TELL", f"{what}: a request got no answer, so its row may still come. Try a longer --timeout", answers)
         if moved == a.step:
             if len(set(filter(None, ids))) > 1:
                 return finish("BH-08", "CANNOT TELL", f"{what}: the count moved once, but the answers name {len(set(ids))} records", answers)
@@ -201,6 +212,9 @@ def twice(a, u, body, head, counter):
         return finish("BH-08", "CANNOT TELL", f"{what}: an answer shows no record id. Add --count-url", answers)
     if len(set(ids)) > 1:
         return finish("BH-08", "FAIL", f"{what}: {len(set(ids))} different records", answers)
+    refused = [s for s, _, _ in answers if not 200 <= s < 300]
+    if any(s in (0, 429) or s >= 500 for s in refused) or (len(ids) < 2 and any(s != 409 for s in refused)):
+        return finish("BH-08", "CANNOT TELL", f"{what}: only {len(ids)} of {len(answers)} got in, so the others prove nothing. Add --count-url or slow down", answers)
     return finish("BH-08", "PASS", f"{what}: every answer names the same record", answers, "With --count-url you see the rows as well")
 
 
