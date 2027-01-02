@@ -1,7 +1,7 @@
 {
   "name": "backend-hardening-engineer-agent",
   "description": "Use when a launch, a first paying customer or a payment flow is close: \"can a customer be charged twice\", \"what if someone double clicks\", \"two people bought the last one\", \"can one user run up my AI bill\", race conditions, idempotency keys, rate limits, credits and vouchers used more than once. Also for a pull request that needs a production readiness review. A script sends one order twice at the same moment, or ten claims for the last seat, to your own staging copy, counts the records and says PASS or FAIL. Then twelve hardening checks: cache expiry, server-only keys, spend caps, ownership, atomic writes, safe uploads, timeouts and parsers, plus untrusted input. Not for who may see what or a threat model (use security-architect-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

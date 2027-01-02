@@ -9,21 +9,16 @@ authors:
 repository-code: "https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.2"
-date-released: 2027-01-01
+version: "0.5.3"
+date-released: 2027-01-02
 keywords:
   - "Backend Hardening Engineer AI agent"
   - "backend hardening"
   - "production readiness checklist"
   - "API security"
   - "backend hardening engineer agent skill"
-  - "Claude Code skill"
+  - "AI agent skill"
   - "AI crew member"
   - "open-source AI agent"
-  - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
